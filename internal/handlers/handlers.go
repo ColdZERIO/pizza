@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 	"pizza/internal/services"
 )
@@ -30,6 +31,15 @@ func (h *OrderHandler) CreateOrder(w http.ResponseWriter, r *http.Request) {
 	}
 
 	id, err := h.srv.Create(req.Order)
+	if err != nil && id != 0 {
+		log.Printf("Order %d: %v", id, err)
+		jsonResponse(w, http.StatusServiceUnavailable, map[string]any{
+			"id":    id,
+			"error": "could not confirm order submission",
+		})
+		return
+	}
+
 	if err != nil {
 		jsonResponse(w, http.StatusBadRequest, map[string]string{
 			"error": err.Error(),
