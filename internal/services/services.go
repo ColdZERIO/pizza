@@ -27,8 +27,8 @@ type OrderService interface {
 }
 
 type Services struct {
-	runID        string
 	store        storage.OrderStorage
+	runID        string
 	menu         map[string]time.Duration
 	jobs         chan cookJob
 	wg           sync.WaitGroup
